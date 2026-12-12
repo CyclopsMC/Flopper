@@ -16,31 +16,31 @@ import java.util.function.BiFunction;
  */
 public class BlockFlopperConfig<M extends IModBase> extends BlockConfigCommon<M> {
 
-    @ConfigurablePropertyCommon(category = "machine", comment = "The maximum capacity in mB.", isCommandable = true, requiresMcRestart = true, configLocation = ModConfigLocation.SERVER)
+    @ConfigurablePropertyCommon(category = "machine", comment = "The maximum capacity in mB.", isCommandable = true, requiresMcRestart = true, configLocation = ModConfigLocation.SYNCED)
     public static int capacityMb = 5000;
 
-    @ConfigurablePropertyCommon(category = "machine", comment = "The rate at which fluids can be pulled from other tanks.", isCommandable = true, configLocation = ModConfigLocation.SERVER)
+    @ConfigurablePropertyCommon(category = "machine", comment = "The rate at which fluids can be pulled from other tanks.", isCommandable = true, configLocation = ModConfigLocation.SYNCED)
     public static int pullFluidRate = 100;
 
-    @ConfigurablePropertyCommon(category = "machine", comment = "The rate at which fluids can be pushed to other tanks.", isCommandable = true, configLocation = ModConfigLocation.SERVER)
+    @ConfigurablePropertyCommon(category = "machine", comment = "The rate at which fluids can be pushed to other tanks.", isCommandable = true, configLocation = ModConfigLocation.SYNCED)
     public static int pushFluidRate = 100;
 
-    @ConfigurablePropertyCommon(category = "machine", comment = "If fluids should be pulled from the world.", isCommandable = true, configLocation = ModConfigLocation.SERVER)
+    @ConfigurablePropertyCommon(category = "machine", comment = "If fluids should be pulled from the world.", isCommandable = true, configLocation = ModConfigLocation.SYNCED)
     public static boolean pullFluidsWorld = true;
 
-    @ConfigurablePropertyCommon(category = "machine", comment = "If fluids should be pushed into the world.", isCommandable = true, configLocation = ModConfigLocation.SERVER)
+    @ConfigurablePropertyCommon(category = "machine", comment = "If fluids should be pushed into the world.", isCommandable = true, configLocation = ModConfigLocation.SYNCED)
     public static boolean pushFluidsWorld = true;
 
     @ConfigurablePropertyCommon(category = "machine", comment = "If sounds should be placed when placing or picking up fluids to/from the world.", isCommandable = true, configLocation = ModConfigLocation.CLIENT)
     public static boolean worldPullPushSounds = true;
 
-    @ConfigurablePropertyCommon(category = "machine", comment = "If neighbour-change events should be triggered when placing or picking up fluids to/from the world.", isCommandable = true, configLocation = ModConfigLocation.SERVER)
+    @ConfigurablePropertyCommon(category = "machine", comment = "If neighbour-change events should be triggered when placing or picking up fluids to/from the world.", isCommandable = true, configLocation = ModConfigLocation.SYNCED)
     public static boolean worldPullPushNeighbourEvents = true;
 
-    @ConfigurablePropertyCommon(category = "machine", comment = "The number of ticks each flopper should sleep after interacting with tanks", isCommandable = true, configLocation = ModConfigLocation.SERVER)
+    @ConfigurablePropertyCommon(category = "machine", comment = "The number of ticks each flopper should sleep after interacting with tanks", isCommandable = true, configLocation = ModConfigLocation.SYNCED)
     public static int workCooldown = 8;
 
-    @ConfigurablePropertyCommon(category = "machine", comment = "The number of ticks each flopper should sleep after picking up or placing fluids.", isCommandable = true, configLocation = ModConfigLocation.SERVER)
+    @ConfigurablePropertyCommon(category = "machine", comment = "The number of ticks each flopper should sleep after picking up or placing fluids.", isCommandable = true, configLocation = ModConfigLocation.SYNCED)
     public static int workWorldCooldown = 20;
 
     @ConfigurablePropertyCommon(category = "machine", comment = "If the contained fluid should be rendered.", isCommandable = true, requiresMcRestart = true, configLocation = ModConfigLocation.CLIENT)

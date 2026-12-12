@@ -32,8 +32,8 @@ public class BlockEntityFlopperConfigNeoForge extends BlockEntityFlopperConfig<B
     }
 
     @Override
-    public void onRegistered() {
-        super.onRegistered();
+    public void onRegistryRegistered() {
+        super.onRegistryRegistered();
         if (getMod().getModHelpers().getMinecraftHelpers().isClientSide() && BlockFlopperConfig.renderFluid) {
             getMod().getProxy().registerRenderer(getInstance(), RenderBlockEntityFlopperNeoForge::new);
         }

@@ -127,7 +127,7 @@ public class BlockEntityFlopperFabric extends BlockEntityFlopper {
     }
 
     private Optional<FluidStorageBlockFabricInsertable> getFluidBlockHandler(Level world, BlockPos targetPos, FluidVariant fluidVariant) {
-        if (world.environmentAttributes().getValue(EnvironmentAttributes.WATER_EVAPORATES, targetPos) && fluidVariant.getFluid().isSame(Fluids.WATER)) {
+        if (world.environmentAttributes().getValue(EnvironmentAttributes.WATER_EVAPORATES, targetPos) && fluidVariant.getFluid() == Fluids.WATER) {
             return Optional.empty();
         }
         BlockState state = fluidVariant.getFluid().defaultFluidState().createLegacyBlock();

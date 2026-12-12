@@ -1,6 +1,6 @@
 package org.cyclops.flopper.block;
 
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.material.MapColor;
 import org.cyclops.cyclopscore.init.ModBaseNeoForge;
 import org.cyclops.flopper.FlopperNeoForge;
@@ -19,7 +19,7 @@ public class BlockFlopperConfigNeoForge extends BlockFlopperConfig<ModBaseNeoFor
                 (eConfig, properties) -> new BlockFlopperNeoForge(properties
                         .mapColor(MapColor.STONE)
                         .strength(3.0F, 4.8F)
-                        .sound(SoundType.METAL), BlockEntityFlopperNeoForge::new)
+                        .sound(BlockSoundSets.METAL), BlockEntityFlopperNeoForge::new)
         );
     }
 
