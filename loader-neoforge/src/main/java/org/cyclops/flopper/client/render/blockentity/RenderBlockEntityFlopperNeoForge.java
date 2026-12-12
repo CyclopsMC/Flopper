@@ -50,7 +50,7 @@ public class RenderBlockEntityFlopperNeoForge implements BlockEntityRenderer<Blo
         FluidStack fluid = renderState.fluid;
         renderHelpers.renderFluidContext(fluid, poseStack, () -> {
             float height = (fluid.getAmount() * 0.3125F) / renderState.capacity + 0.6875F;
-            int brightness = Math.max(renderState.lightCoords, fluid.getFluid().getFluidType().getLightLevel(fluid));
+            int brightness = Math.max(renderState.lightCoords, fluid.getFluid().getLightEmission());
             int l2 = brightness >> 0x10 & 0xFFFF;
             int i3 = brightness & 0xFFFF;
 

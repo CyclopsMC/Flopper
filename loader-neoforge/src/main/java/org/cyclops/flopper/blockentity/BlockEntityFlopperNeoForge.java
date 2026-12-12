@@ -11,7 +11,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.SimpleWaterloggedBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -94,13 +93,13 @@ public class BlockEntityFlopperNeoForge extends BlockEntityFlopper {
                 || (isDestNonSolid && isDestReplaceable && !destBlockState.liquid())) {
             FluidStack fluidStack = tank.getFluid();
 
-            if (!level.environmentAttributes().getValue(EnvironmentAttributes.WATER_EVAPORATES, targetPos) || !fluidStack.getFluid().getFluidType().isVaporizedOnPlacement(level, worldPosition, fluidStack)) {
-                return getFluidBlockHandlerForInsertion(fluidStack.getFluid(), level, targetPos)
+            if (!level.environmentAttributes().getValue(EnvironmentAttributes.WATER_EVAPORATES, targetPos) || !fluidStack.getFluid().isVaporizedOnPlacement(level, worldPosition, fluidStack)) {
+                return getFluidBlockHandlerForInsertion(fluidStack, level, targetPos)
                         .map(fluidHandler -> {
                             ResourceStack<FluidResource> moved = ResourceHandlerUtil.moveFirst(tank, fluidHandler, Predicates.alwaysTrue(), Integer.MAX_VALUE, null);
                             if (moved != null) {
                                 if (BlockFlopperConfig.worldPullPushSounds) {
-                                    SoundEvent soundevent = moved.resource().getFluid().getFluidType().getSound(SoundActions.BUCKET_FILL);
+                                    SoundEvent soundevent = moved.resource().getFluid().getPickupSound().orElse(null);
                                     if (soundevent != null) {
                                         level.playSound(null, worldPosition, soundevent, SoundSource.BLOCKS, 1.0F, 1.0F);
                                     }
@@ -119,11 +118,11 @@ public class BlockEntityFlopperNeoForge extends BlockEntityFlopper {
         return false;
     }
 
-    private Optional<ResourceHandler<FluidResource>> getFluidBlockHandlerForInsertion(Fluid fluid, Level world, BlockPos targetPos) {
-        if (!fluid.getFluidType().canBePlacedInLevel(world, targetPos, fluid.defaultFluidState())) {
+    private Optional<ResourceHandler<FluidResource>> getFluidBlockHandlerForInsertion(FluidStack fluidStack, Level world, BlockPos targetPos) {
+        BlockState state = fluidStack.getFluid().getStateForPlacement(world, targetPos, fluidStack).createLegacyBlock();
+        if (state.isAir()) {
             return Optional.empty();
         }
-        BlockState state = fluid.getFluidType().getBlockForFluidState(world, targetPos, fluid.defaultFluidState());
         return Optional.of(new FluidHandlerBlockNeoForgeInsertable(state, world, targetPos));
     }
 
@@ -136,7 +135,7 @@ public class BlockEntityFlopperNeoForge extends BlockEntityFlopper {
                     ResourceStack<FluidResource> moved = ResourceHandlerUtil.moveFirst(fluidHandler, tank, Predicates.alwaysTrue(), Integer.MAX_VALUE, null);
                     if (moved != null) {
                         if (BlockFlopperConfig.worldPullPushSounds) {
-                            SoundEvent soundevent = moved.resource().getFluid().getFluidType().getSound(SoundActions.BUCKET_EMPTY);
+                            SoundEvent soundevent = moved.resource().getFluid().getSound(SoundActions.BUCKET_EMPTY);
                             if (soundevent != null) {
                                 level.playSound(null, worldPosition, soundevent, SoundSource.BLOCKS, 1.0F, 1.0F);
                             }

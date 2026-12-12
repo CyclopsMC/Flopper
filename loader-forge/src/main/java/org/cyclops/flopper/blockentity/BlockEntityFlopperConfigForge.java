@@ -21,8 +21,8 @@ public class BlockEntityFlopperConfigForge extends BlockEntityFlopperConfig<Bloc
     }
 
     @Override
-    public void onRegistered() {
-        super.onRegistered();
+    public void onRegistryRegistered() {
+        super.onRegistryRegistered();
         if (getMod().getModHelpers().getMinecraftHelpers().isClientSide() && BlockFlopperConfig.renderFluid) {
             getMod().getProxy().registerRenderer(getInstance(), RenderBlockEntityFlopperForge::new);
         }

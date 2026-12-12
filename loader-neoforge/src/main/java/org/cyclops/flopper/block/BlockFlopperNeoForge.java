@@ -15,7 +15,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.common.SoundAction;
+import org.jetbrains.annotations.Nullable;
 import net.neoforged.neoforge.common.SoundActions;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.transfer.ResourceHandler;
@@ -83,7 +83,7 @@ public class BlockFlopperNeoForge extends BlockFlopper {
                         if (moved == null) {
                             return InteractionResult.TRY_WITH_EMPTY_HAND;
                         }
-                        playMoveSound(moved, SoundActions.BUCKET_EMPTY, player);
+                        playMoveSound(moved.resource().getFluid().getSound(SoundActions.BUCKET_EMPTY), player);
                         return InteractionResult.SUCCESS;
                     } else if (player.isCrouching()) {
                         // Move fluid from the tank into the item if sneaking
@@ -91,7 +91,7 @@ public class BlockFlopperNeoForge extends BlockFlopper {
                         if (moved == null) {
                             return InteractionResult.TRY_WITH_EMPTY_HAND;
                         }
-                        playMoveSound(moved, SoundActions.BUCKET_FILL, player);
+                        playMoveSound(moved.resource().getFluid().getPickupSound().orElse(null), player);
                         return InteractionResult.SUCCESS;
                     }
                     return InteractionResult.TRY_WITH_EMPTY_HAND;
@@ -99,8 +99,7 @@ public class BlockFlopperNeoForge extends BlockFlopper {
                 .orElse(InteractionResult.TRY_WITH_EMPTY_HAND);
     }
 
-    public static void playMoveSound(ResourceStack<FluidResource> fluidStack, SoundAction soundAction, Player player) {
-        SoundEvent soundevent = fluidStack.resource().getFluidType().getSound(soundAction);
+    public static void playMoveSound(@Nullable SoundEvent soundevent, Player player) {
         if (soundevent != null) {
             player.level().playSound(null, player.getX(), player.getY() + 0.5, player.getZ(), soundevent, SoundSource.BLOCKS, 1.0F, 1.0F);
         }

@@ -39,7 +39,7 @@ public class FluidStorageBlockFabricExtractable extends SingleVariantStorage<Flu
         Block block = this.state.getBlock();
 
         if (block instanceof LiquidBlock
-                && ((LiquidBlock) block).fluid.isSame(extractedVariant.getFluid())
+                && ((LiquidBlock) block).fluid == extractedVariant.getFluid()
                 && this.state.getValue(LiquidBlock.LEVEL) == 0) {
             return super.extract(extractedVariant, FluidConstants.BLOCK, transaction);
         } else if (this.state.hasProperty(BlockStateProperties.WATERLOGGED)
